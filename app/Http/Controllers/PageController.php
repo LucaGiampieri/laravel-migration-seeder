@@ -9,7 +9,14 @@ class PageController extends Controller
 {
     public function index()
     {
-        $trains = Train::all();
-        return view("index", compact("trains"));
+        $allTrains = Train::orderBy('giorno')
+            ->orderBy('orario_di_partenza')
+            ->get();
+
+        $todayTrains = Train::whereDate('giorno', today())
+            ->orderBy('orario_di_partenza')
+            ->get();
+
+        return view('index', compact('allTrains', 'todayTrains'));
     }
 }
